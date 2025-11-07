@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale =1.0">
+    <title>ScreenTime_Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Screen Time Monitor</h1>
+        <button id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+        <div class="date-filter">
+            <label>View Date:</label>
+            <input type="date" id="dateSelector">
+            <button onclick="loadDateData()">Load</button>
+            <button onclick="loadTodayData()">Today</button>
+            <button onclick="exportData()">Export CSV</button>
+        </div>
+        <div class="dashboard">
+            <div class="card">
+                <h2>Today's Summary</h2>
+                <div id="todayStats">
+                    <p>Total Screen Time:<span id="totalTime">Loading...</span></p>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Productivity Score</h2>
+                <div id="productivityStats">
+                    <div class="productivity-score" id="productivityScore">0%</div>
+                    <canvas id="productivityChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h2>App Usage Today</h2>
+                <canvas id="appUsageChart" width="400" height="200"></canvas>
+            </div>
+            <div class="card">
+                <h2>Weekly Trend</h2>
+                <canvas id="weeklyChart" width="400" height="200"></canvas>
+            </div>
+            <div class="card">
+                <h2>App Usage Summary</h2>
+                <div id="recentActivity">Loading...</div>
+            </div>
+            <div class="card">
+                <h2>Daily Goals</h2>
+                <div id="goalsStatus">
+                    <div class="goal-item">
+                        <span>Total Screen Time</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="totalProgress"></div>
+                        </div>
+                        <span id="totalGoalText">0/8h</span>
+                    </div>
+                    <div class="goal-item">
+                        <span>Entertainment Time</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill entertainment" id="entertainmentProgress"></div>
+                        </div>
+                        <span id="entertainmentGoalText">0/2h</span>
+                    </div>
+                    <div class="goal-item">
+                        <span>Productive Time Goal</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill productive" id="productiveProgress"></div>
+                        </div>
+                        <span id="productiveGoalText">0/4h</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card full-width">
+                <h2>Usage Heatmap (Hour of Day)</h2>
+                <canvas id="heatmapChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+<script src="script.js"></script>
+    <div id="websiteModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Website Breakdown</h2>
+            <div id="websiteList"></div>
+        </div>
+    </div>
+</body>
+</html>
